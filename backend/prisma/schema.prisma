@@ -1,0 +1,96 @@
+// Esquema propuesto para Prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Rol {
+  IdRol       Int       @id @default(autoincrement())
+  NombreRol   String    @unique
+  Descripcion String?
+  Usuarios    Usuario[]
+}
+
+model Usuario {
+  IdUsuario            Int          @id @default(autoincrement())
+  NombreCompleto       String
+  CorreoInstitucional  String       @unique
+  Estado               Boolean      @default(true)
+  
+  IdRol                Int
+  Rol                  Rol          @relation(fields: [IdRol], references: [IdRol])
+
+  // Relación añadida con Horario para "conectar" la tabla en el ER
+  IdHorario            Int?
+  Horario              Horario?     @relation(fields: [IdHorario], references: [IdHorario])
+  
+  IdJefeDirecto        Int?
+  JefeDirecto          Usuario?     @relation("Jefatura", fields: [IdJefeDirecto], references: [IdUsuario])
+  Equipo               Usuario[]    @relation("Jefatura")
+  
+  Asistencias          Asistencia[]
+  Ausencias            Ausencia[]   @relation("UsuarioAusencia")
+  AusenciasAprobadas   Ausencia[]   @relation("AprobadorAusencia")
+}
+
+model Ubicacion {
+  IdUbicacion      Int          @id @default(autoincrement())
+  CodigoUbicacion  String       @unique
+  Direccion        String
+  Latitud          Float        // Utilizable con PostGIS si se requiere queries espaciales crudas
+  Longitud         Float
+  RadioPermitido   Float        // Ej. 100 metros
+  Sede             String
+  Estado           Boolean      @default(true)
+  Asistencias      Asistencia[]
+}
+
+model Horario {
+  IdHorario     Int       @id @default(autoincrement())
+  NombreHorario String
+  HoraInicio    DateTime  @db.Time
+  HoraFin       DateTime  @db.Time
+  Estado        Boolean   @default(true)
+  Usuarios      Usuario[] // Conexión inversa
+}
+
+model Asistencia {
+  IdAsistencia      Int       @id @default(autoincrement())
+  FechaHoraIngreso  DateTime
+  FechaHoraSalida   DateTime?
+  Modalidad         String
+  LatIngreso        Float
+  LonIngreso        Float
+  LatSalida         Float?
+  LonSalida         Float?
+  EstadoPuntualidad String
+  
+  IdUsuario         Int
+  Usuario           Usuario   @relation(fields: [IdUsuario], references: [IdUsuario])
+  
+  IdUbicacion       Int
+  Ubicacion         Ubicacion @relation(fields: [IdUbicacion], references: [IdUbicacion])
+}
+
+model Ausencia {
+  IdAusencia        Int       @id @default(autoincrement())
+  FechaSolicitud    DateTime  @default(now())
+  FechaAusencia     DateTime  @db.Date
+  HoraInicio        DateTime  @db.Time
+  HoraFin           DateTime  @db.Time
+  TotalHoras        Float
+  Motivo            String
+  TipoAusencia      String
+  EstadoAprobacion  String    @default("Pendiente")
+  MotivoRechazo     String?
+  
+  IdUsuario         Int
+  Usuario           Usuario   @relation("UsuarioAusencia", fields: [IdUsuario], references: [IdUsuario])
+  
+  IdAprobador       Int?
+  Aprobador         Usuario?  @relation("AprobadorAusencia", fields: [IdAprobador], references: [IdUsuario])
+}

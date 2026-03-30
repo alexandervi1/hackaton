@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business IT - Hackathon ESPOCH</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fdfdfd;
+        }
+
+        h1 {
+            color: #004085;
+            text-align: center;
+            border-bottom: 2px solid #004085;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #0056b3;
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: #0066cc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e9ecef;
+            color: #495057;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Business IT [cite: 1]</h1>
+    <h2 class="text-center">HACKATHON ESPOCH - Plataforma de Experiencia del Colaborador [cite: 2]</h2>
+    <h3 class="text-center">Universidad Norbert Wiener | Instituto Carrión [cite: 3]</h3>
+
+    <h2>OBJETIVO</h2>
+    <ul>
+        <li>Desarrollar una plataforma web que permita a los colaboradores registrar asistencia con geolocalización GPS
+            (radio 100m). [cite: 6]</li>
+        <li>Solicitar permisos de ausencia (máx. 6h/día) y consultar su historial. Autenticación. Tres perfiles: Admin,
+            Colaborador y Jefe Directo. [cite: 7]</li>
+        <li><strong>Stack:</strong> .NET C# + Angular/React SQL Server + GitHub Azure DevOps. [cite: 5]</li>
+    </ul>
+
+    <h2>PERFILES Y ACCESO POR MÓDULO</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Módulo</th>
+                <th class="text-center">Global</th>
+                <th class="text-center">Admin</th>
+                <th class="text-center">Colab.</th>
+                <th class="text-center">Jefe Dir.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Login (OAuth Microsoft 365)</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+            </tr>
+            <tr>
+                <td>Dashboard Principal</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+            </tr>
+            <tr>
+                <td>Ingreso/Salida + GPS (100m)</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">-</td>
+            </tr>
+            <tr>
+                <td>Mis Ausencias (solicitar ≤6h, historial)</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">-</td>
+            </tr>
+            <tr>
+                <td>Revisión Ausencias (aprobar/rechazar)</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+            </tr>
+            <tr>
+                <td>Gestión Horarios / Ubicaciones / Asistencias</td>
+                <td class="text-center">-</td>
+                <td class="text-center">✓</td>
+                <td class="text-center">-</td>
+                <td class="text-center">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>STACK TECNOLÓGICO</h2>
+    <ul>
+        <li><strong>Backend:</strong> ASP.NET Core Web API (.NET 8/C#) - Patrón Repository + EF Core. [cite: 11]</li>
+        <li><strong>Frontend:</strong> Angular 17+ o React 18+ - SPA con guards por rol. [cite: 11]</li>
+        <li><strong>BD:</strong> SQL Server - Tablas: Usuarios, Roles, Ubicaciones, Asistencias, Ausencias, Horarios.
+            [cite: 12]</li>
+        <li><strong>Auth:</strong> OAuth 2.0/MSAL (Microsoft Authentication Library) → JWT. [cite: 13]</li>
+        <li><strong>GPS:</strong> HTML5 Geolocation API + Haversine (rechazo si distancia > 100m). [cite: 14]</li>
+    </ul>
+
+    <h2>REGLAS DE NEGOCIO CLAVE</h2>
+    <ul>
+        <li><strong>Geolocalización:</strong> Al marcar ingreso presencial, capturar lat/lon del dispositivo. Calcular
+            distancia con Haversine → si > 100m, rechazar marcación. [cite: 16]</li>
+        <li><strong>Ausencias:</strong> Colaborador solicita permisos ≤ 6h/día acumulables. Si la suma de permisos del
+            día + nueva solicitud > 6h, rechazar. [cite: 17]</li>
+        <li><strong>Estado:</strong> Pendiente, Aprobado/Rechazado por Jefe Directo. [cite: 18]</li>
+        <li><strong>Historial:</strong> El colaborador ve todos sus permisos anteriores con fecha, tipo, horas, estado y
+            aprobador. [cite: 19]</li>
+        <li><strong>Roles:</strong> Middleware <code>[Authorize(Role)]</code> en backend + route guards en frontend.
+            [cite: 20]</li>
+    </ul>
+
+    <h2>MODELO DE DATOS (SQL SERVER)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tabla</th>
+                <th>PK</th>
+                <th>Campos principales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Roles</td>
+                <td>IdRol</td>
+                <td>NombreRol, Descripcion [cite: 22]</td>
+            </tr>
+            <tr>
+                <td>Usuarios</td>
+                <td>IdUsuario</td>
+                <td>NombreCompleto, CorreoInstitucional, IdRol(FK), IdJefeDirecto(FK), Estado [cite: 22]</td>
+            </tr>
+            <tr>
+                <td>Ubicaciones</td>
+                <td>IdUbicacion</td>
+                <td>CodigoUbicacion, Direccion, Latitud, Longitud, RadioPermitido, Sede, Estado [cite: 22]</td>
+            </tr>
+            <tr>
+                <td>Horarios</td>
+                <td>IdHorario</td>
+                <td>NombreHorario, HoraInicio, HoraFin, Estado [cite: 22]</td>
+            </tr>
+            <tr>
+                <td>Asistencias</td>
+                <td>IdAsistencia</td>
+                <td>IdUsuario(FK), FechaHoraIngreso, FechaHoraSalida, Modalidad, IdUbicacion(FK), LatIngreso,
+                    LonIngreso, EstadoPuntualidad [cite: 22]</td>
+            </tr>
+            <tr>
+                <td>Ausencias</td>
+                <td>IdAusencia</td>
+                <td>IdUsuario(FK), FechaSolicitud, FechaAusencia, HoraInicio, HoraFin, TotalHoras(≤6), Motivo,
+                    TipoAusencia, EstadoAprobacion, IdAprobador(FK), MotivoRechazo [cite: 22]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>ENTREGABLES DEL HACKATHON</h2>
+    <ul>
+        <li>Repo GitHub + README con instrucciones de setup. [cite: 24]</li>
+        <li>Backend .NET funcional con auth OAuth, endpoints protegidos por rol y validación GPS. [cite: 25]</li>
+        <li>Frontend Angular/React con login, dashboard por perfil, módulo ausencias con historial y módulo de revisión.
+            [cite: 26]</li>
+        <li>BD SQL Server. [cite: 26]</li>
+        <li>Demo funcional: flujo completo de ingreso GPS + solicitud de ausencia → aprobación por jefe directo. [cite:
+            27]</li>
+    </ul>
+
+    <div class="footer">
+        Contacto: expertos@grupobusiness.it [cite: 28] | www.GrupoBusiness.it [cite: 29]
+    </div>
+
+</body>
+
+</html>
